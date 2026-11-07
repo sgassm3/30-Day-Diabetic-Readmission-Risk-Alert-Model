@@ -6,7 +6,9 @@ Part B1: Data Preprocessing
 - Groups ICD-9 diagnosis codes into clinical categories
 - Scales numerical features and one-hot encodes categorical features
 """
+import numpy as np
 import pandas as pd
+from pandas.io.xml import preprocess_data
 
 
 def map_icd9_to_category(code):
@@ -44,5 +46,19 @@ def map_icd9_to_category(code):
         return 'Neoplasms'
     return 'Other'
 
+def proprocessing_data(raw_data_path, output_data_path):
+    print(f'Loading raw dataset from {raw_data_path}')
+    df = pd.read_csv(raw_data_path)
+    print(f"Initial shape: {df.shape[0]} raws, {df.shape[1]} columns")
+
+    # Replacing '?' characters
+    df.replace('?', np.nan, inplace=True)
+
+
+if __name__ == '__main__':
+    project_root = Path(__file__).resolve().parent.parent
+    raw_path = project_root / 'data' / 'raw' / "diabetic_dat.csv"
+    processed_path = project_root / 'data' / 'processed' /
+    preprocess_data((raw_path, processed_path))
 
 
