@@ -1,0 +1,9 @@
+Hospital 30-Day Readmission Project - Evaluation Summary
+================================================================================
+
+                                       Model  Accuracy  Precision  Recall  F1 Score  ROC AUC
+              Logistic Regression (Baseline)    0.6601     0.1714  0.5337    0.2595   0.6492
+                    Random Forest Classifier    0.6584     0.1797  0.5782    0.2741   0.6675
+Histogram-based Gradient Boosting Classifier    0.6491     0.1812  0.6094    0.2793   0.6855
+
+================================================================================
