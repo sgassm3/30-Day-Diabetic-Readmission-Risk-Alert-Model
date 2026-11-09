@@ -11,6 +11,8 @@ Parts B2, B3, and B4: Model Building, Training, and Evaluation
 from pathlib import Path
 
 import pandas as pd
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
 
 
 def run_model_training_and_evaluation(data_path, models_dir, outputs_dir):
@@ -21,6 +23,32 @@ def run_model_training_and_evaluation(data_path, models_dir, outputs_dir):
     # Separate the features (x) from the target (y)
     y = df['readmitted_binary']
     x = df.drop(columns=['readmitted_binary'])
+
+    # Build the AI/ML algorithms
+    # class_weights='balanced' so the models pay equal attention to the rare readmissions
+    # max_deph=10 to train quickly on processor without eating ram
+    models = {
+        'Logistic Regression (Baseline)': LogisticRegression(
+            max_iter=1000,
+            class_weight='balanced',
+            random_state=42
+        ),
+        'Random Forest Classifier': RandomForestClassifier(
+            n_estimators=100,
+            max_depth=10,
+            class_weight='balanced',
+            random_state=42,
+            n_jobs=-1
+        ),
+        'Histogram-based Gradient Boosting Classifier': GradientBoostingClassifier(
+            class_weight='balanced',
+            random_state=42,
+        )
+    }
+
+    # Make sure output directories exist
+    models_dir.mkdir(parents=True, exist_ok=True)
+    outputs_dir.mkdir(parents=True, exist_ok=True)
 
 
 if __name__ == "__main__":
