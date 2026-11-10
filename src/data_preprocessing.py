@@ -1,5 +1,5 @@
 """
-Task 1: Hospital 30-day readmission project
+Task 2: Hospital 30-day readmission project
 Part B1: Data Preprocessing
 - Handles missing values and special characters ('?')
 - Eliminates columns and identifiers with a lot of missing data

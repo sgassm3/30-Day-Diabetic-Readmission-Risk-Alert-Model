@@ -1,5 +1,5 @@
 """
-Task 1: Hospital 30-day readmission project
+Task 2: Hospital 30-day readmission project
 Parts B2, B3, and B4: Model Building, Training, and Evaluation
 - Loads the preprocessed dataset from B1.
 - Splits into training (80%) and testing (20%) sets while preserving class balance.
