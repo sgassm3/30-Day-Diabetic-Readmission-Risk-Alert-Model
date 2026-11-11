@@ -1,12 +1,3 @@
-<strong> **DO NOT DISTRIBUTE OR PUBLICLY POST SOLUTIONS TO THESE LABS. MAKE ALL FORKS OF THIS REPOSITORY WITH SOLUTION CODE PRIVATE. PLEASE REFER TO THE STUDENT CODE OF CONDUCT AND ETHICAL EXPECTATIONS FOR COLLEGE OF INFORMATION TECHNOLOGY STUDENTS FOR SPECIFICS. ** </strong>
-
-# WESTERN GOVERNORS UNIVERSITY
-
-## D683 – ADVANCED AI AND ML
-
-Welcome to Advanced AI and ML!
-
-For specific task instructions and requirements for this assessment, please refer to the course page.
 
 ## Part C1: Requirements
 ### Hardware Specifications
@@ -39,3 +30,13 @@ For specific task instructions and requirements for this assessment, please refe
 * Step 6: Explore the outputs folder to view the generated charts and outputs
   * 'evaluation_metric.txt' for Part B4 summary
   * 'optimized_results.txt' for Part B5-B6 summary
+
+<strong> **DO NOT DISTRIBUTE OR PUBLICLY POST SOLUTIONS TO THESE LABS. MAKE ALL FORKS OF THIS REPOSITORY WITH SOLUTION CODE PRIVATE. PLEASE REFER TO THE STUDENT CODE OF CONDUCT AND ETHICAL EXPECTATIONS FOR COLLEGE OF INFORMATION TECHNOLOGY STUDENTS FOR SPECIFICS. ** </strong>
+
+# WESTERN GOVERNORS UNIVERSITY
+
+## D683 – ADVANCED AI AND ML
+
+Welcome to Advanced AI and ML!
+
+For specific task instructions and requirements for this assessment, please refer to the course page.
