@@ -33,7 +33,8 @@ def run_model_optimization(data_path, models_dir, outputs_dir):
     # random_state=42 ensures the split is reproducible everytime
     x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, stratify=y, random_state=42)
 
-    print("\n--- Part B5: Apply Cross-Validation ---")
+    # Part B5 start Cross Validation
+    print("\n--- Apply Cross-Validation ---")
 
     # StratifiedKFold ensures the ~11% readmission ratio is identical in all 5 folds
     cv_strategy = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
@@ -57,7 +58,8 @@ def run_model_optimization(data_path, models_dir, outputs_dir):
     print(f"Cross-Validation ROC-AUC scores for each fold: {[round(s, 4) for s in cv_scores]}")
     print(f"Mean CV ROC-AUC score: {cv_scores.mean():.4f} (+/- {cv_scores.std() * 2:.4f})")
 
-    print("\n--- Part B6: Hyperparameter Optimization ---")
+    # Part B6 start Hyperparameter tuning
+    print("\n--- Hyperparameter Optimization ---")
 
     # First do RandomizedSearchCV
     print("\n Running RandomizedSearchCV across a wide hyperparameter space")

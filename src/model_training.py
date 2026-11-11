@@ -37,7 +37,7 @@ def run_model_training_and_evaluation(data_path, models_dir, outputs_dir):
     print(f"Training set: {x_train.shape[0]} rows")
     print(f"Testing set: {x_test.shape[0]} rows")
 
-    # Build the AI/ML algorithms
+    # Part B2 Build the AI/ML algorithms
     # class_weights='balanced' so the models pay equal attention to the rare readmissions
     # max_deph=10 to train quickly on processor without eating ram
     models = {
@@ -63,7 +63,7 @@ def run_model_training_and_evaluation(data_path, models_dir, outputs_dir):
     models_dir.mkdir(parents=True, exist_ok=True)
     outputs_dir.mkdir(parents=True, exist_ok=True)
 
-    # Train each model and evaluate performance
+    # Part B3 and B4 Train each model and evaluate performance
     results_records = []
 
     print("\n--- Training and Evaluating Models ---")
@@ -71,10 +71,10 @@ def run_model_training_and_evaluation(data_path, models_dir, outputs_dir):
     for model_name, model in models.items():
         print(f"\nTraining model: {model_name}")
 
-        # Train the model on the 80% training data
+        # Part B3 Train the model on the 80% training data
         model.fit(x_train, y_train)
 
-        # Generate predictions on the 20% test data
+        # Part B4 Generate predictions on the 20% test data
         y_pred = model.predict(x_test)
 
         # Get probability scores for calculating ROC-AUC
