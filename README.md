@@ -30,6 +30,8 @@
 * Step 6: Explore the outputs folder to view the generated charts and outputs
   * 'evaluation_metric.txt' for Part B4 summary
   * 'optimized_results.txt' for Part B5-B6 summary
+    * Notice the Recall score of 0.6129 indicates that the model caught 61.29% of early readmissions before they left the hospital!
+    
 
 <strong> **DO NOT DISTRIBUTE OR PUBLICLY POST SOLUTIONS TO THESE LABS. MAKE ALL FORKS OF THIS REPOSITORY WITH SOLUTION CODE PRIVATE. PLEASE REFER TO THE STUDENT CODE OF CONDUCT AND ETHICAL EXPECTATIONS FOR COLLEGE OF INFORMATION TECHNOLOGY STUDENTS FOR SPECIFICS. ** </strong>
 
