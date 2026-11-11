@@ -24,3 +24,5 @@ For specific task instructions and requirements for this assessment, please refe
 * `scikit-learn>=1.3.0` — Machine learning algorithms, data scaling, cross-validation, and metrics
 * `joblib>=1.3.0` — Model serialization and artifact saving
 * `matplotlib>=3.7.0` — Confusion matrix rendering and metric plot generation
+
+## Part C2: Instructions

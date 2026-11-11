@@ -2,7 +2,7 @@ Hospital 30-Day Readmission Project - Optimization Report
 ================================================================================
 
 Part B5: 5-Fold Cross-Validation
-Fold ROC-AUC Scores: [(0.6724), (0.6714), (0.6608), (0.6714), (0.659)]
+Fold ROC-AUC Scores: [0.6724, 0.6714, 0.6608, 0.6714, 0.659]
 Mean CV ROC-AUC Scores: 0.6670 (+/- 0.0116)
 
 Part B6: Hyperparameter Tuning
@@ -18,4 +18,16 @@ Final Held-Out Test Metrics:
 	F1 Score: 0.2828
 	ROC-AUC: 0.6874
 
-================================================================================
+Top 10 Most Influential Features
+--------------------------------------------------------------------------------
+	  1.                    number_inpatient (Score Impact: +0.07707)
+	  2.            discharge_disposition_id (Score Impact: +0.06083)
+	  3.                    number_emergency (Score Impact: +0.00374)
+	  4.                    time_in_hospital (Score Impact: +0.00293)
+	  5.                    number_diagnoses (Score Impact: +0.00267)
+	  6.                     num_medications (Score Impact: +0.00243)
+	  7.                     diabetesMed_Yes (Score Impact: +0.00215)
+	  8.                  num_lab_procedures (Score Impact: +0.00208)
+	  9.               diag_1_category_Other (Score Impact: +0.00206)
+	 10.                   admission_type_id (Score Impact: +0.00192)
+--------------------------------------------------------------------------------
