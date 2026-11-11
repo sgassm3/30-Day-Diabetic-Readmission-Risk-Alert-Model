@@ -7,7 +7,7 @@
 ### Software Specifications
 * Operating System: Microsoft Windows 11
 * IDE: JestBrains PyCharm Pro
-* Coding language: Python 3.11
+* Interpreter: Python 3.11
 
 ### Core Dependencies and Libraries (requirements.txt)
 * `pandas>=2.0.0` — Data ingestion, cleaning, and manipulation
