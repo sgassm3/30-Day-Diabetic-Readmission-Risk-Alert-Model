@@ -1,0 +1,21 @@
+Hospital 30-Day Readmission Project - Optimization Report
+================================================================================
+
+Part B5: 5-Fold Cross-Validation
+Fold ROC-AUC Scores: [(0.6724), (0.6714), (0.6608), (0.6714), (0.659)]
+Mean CV ROC-AUC Scores: 0.6670 (+/- 0.0116)
+
+Part B6: Hyperparameter Tuning
+RandomizedSearchCV Best CV ROC-AUC Score: 0.6692
+RandomizedSearchCV Best Params: {'min_samples_leaf': 100, 'max_leaf_nodes': 31, 'max_iter': 100, 'learning_rate': 0.08, 'l2_regularization': 1.0}
+GridSearchCV Final Best CV ROC-AUC Score: 0.6692
+Final Optimal hyperparameters: {'l2_regularization': 1.0, 'learning_rate': 0.08, 'max_iter': 100, 'max_leaf_nodes': 31, 'min_samples_leaf': 100}
+
+Final Held-Out Test Metrics:
+	Accuracy: 0.6531
+	Precision: 0.1838
+	Recall: 0.6129
+	F1 Score: 0.2828
+	ROC-AUC: 0.6874
+
+================================================================================
