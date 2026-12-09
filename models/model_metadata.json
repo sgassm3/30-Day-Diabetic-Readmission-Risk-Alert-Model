@@ -1,0 +1,96 @@
+{
+  "model_name": "HistGradientBoostingClassifier_Pipeline",
+  "trained_at_utc": "2026-12-09T06:56:58.738179+00:00",
+  "expected_raw_features": [
+    "race",
+    "gender",
+    "age",
+    "admission_type_id",
+    "discharge_disposition_id",
+    "admission_source_id",
+    "time_in_hospital",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "number_diagnoses",
+    "max_glu_serum",
+    "A1Cresult",
+    "metformin",
+    "repaglinide",
+    "nateglinide",
+    "chlorpropamide",
+    "glimepiride",
+    "acetohexamide",
+    "glipizide",
+    "glyburide",
+    "tolbutamide",
+    "pioglitazone",
+    "rosiglitazone",
+    "acarbose",
+    "miglitol",
+    "troglitazone",
+    "tolazamide",
+    "insulin",
+    "glyburide-metformin",
+    "glipizide-metformin",
+    "glimepiride-pioglitazone",
+    "metformin-rosiglitazone",
+    "metformin-pioglitazone",
+    "change",
+    "diabetesMed",
+    "diag_1_category",
+    "diag_2_category",
+    "diag_3_category"
+  ],
+  "best_params": {
+    "classifier__l2_regularization": 2.0,
+    "classifier__learning_rate": 0.08,
+    "classifier__max_iter": 150,
+    "classifier__max_leaf_nodes": 31,
+    "classifier__min_samples_leaf": 100
+  },
+  "cv_roc_auc_mean": 0.6682,
+  "test_metrics": {
+    "accuracy": 0.657,
+    "precision": 0.1849,
+    "recall": 0.6085,
+    "f1_score": 0.2836,
+    "roc_auc": 0.6871
+  },
+  "default_decision_threshold": 0.5,
+  "threshold_tradeoff_analysis": [
+    {
+      "threshold": 0.4,
+      "recall": 0.8428,
+      "precision": 0.1448,
+      "flagged_patients_pct": 64.95
+    },
+    {
+      "threshold": 0.45,
+      "recall": 0.7406,
+      "precision": 0.1618,
+      "flagged_patients_pct": 51.07
+    },
+    {
+      "threshold": 0.5,
+      "recall": 0.6085,
+      "precision": 0.1849,
+      "flagged_patients_pct": 36.72
+    },
+    {
+      "threshold": 0.55,
+      "recall": 0.4606,
+      "precision": 0.21,
+      "flagged_patients_pct": 24.47
+    },
+    {
+      "threshold": 0.6,
+      "recall": 0.3399,
+      "precision": 0.2394,
+      "flagged_patients_pct": 15.85
+    }
+  ]
+}
