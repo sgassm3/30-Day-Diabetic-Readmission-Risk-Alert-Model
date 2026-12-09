@@ -1,0 +1,29 @@
+# Virtual environments & IDE files
+.venv/
+venv/
+env/
+.idea/
+*.pyproj
+*.sln
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+
+# Raw data & large processed datasets (keep small sample files if needed)
+data/raw/*.csv
+data/processed/*.csv
+
+# Local feedback logs & temporary artifacts
+outputs/clinician_feedback.jsonl
+*.log
+
+# Environment & secrets
+.env
+.env.*
