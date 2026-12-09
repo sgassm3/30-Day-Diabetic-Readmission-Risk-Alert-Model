@@ -60,11 +60,11 @@ def map_icd9_to_category(code):
 def clean_raw_dataframe(df):
     """Performs stateless row and column cleanup before train/test splitting."""
     df = df.copy()
-    df.replace('?', np.nan, inplace=True)
+    df = df.replace('?', np.nan)
 
     # Drop identifiers, columns with >39% missing values, and single-value columns
     existing_drops = [col for col in DROP_COLS if col in df.columns]
-    df.drop(columns=existing_drops, inplace=True)
+    df = df.drop(columns=existing_drops)
 
     if 'race' in df.columns:
         df['race'] = df['race'].fillna('Unknown')
@@ -76,12 +76,12 @@ def clean_raw_dataframe(df):
     for col_name in ['diag_1', 'diag_2', 'diag_3']:
         if col_name in df.columns:
             df[f'{col_name}_category'] = df[col_name].apply(map_icd9_to_category)
-            df.drop(columns=[col_name], inplace=True)
+            df = df.drop(columns=[col_name])
 
     # Convert target column 'readmitted' into binary 1 (<30 days) or 0
     if 'readmitted' in df.columns:
         df['readmitted_binary'] = (df['readmitted'] == '<30').astype(int)
-        df.drop(columns=['readmitted'], inplace=True)
+        df = df.drop(columns=['readmitted'])
 
     return df
 
