@@ -13,7 +13,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
-
 DROP_COLS = [
     'encounter_id',
     'patient_nbr',
