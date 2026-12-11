@@ -1,9 +1,10 @@
-Hospital 30-Day Readmission Project - Evaluation Summary
-================================================================================
+Hospital 30-Day Readmission Project - Evaluation Summary (Aligned with model_metadata.json)
+====================================================================================================
+Trained Artifact: HistGradientBoostingClassifier_Pipeline (trained_at_utc: 2026-12-09T06:56:58.738179+00:00)
+Cleaned Dataset:  101,763 encounters x 43 columns | Target ('<30' readmission) rate: 11.16% (0.1116)
+CV ROC-AUC Mean:  0.6682 | Decision Threshold: 0.50
 
                                        Model  Accuracy  Precision  Recall  F1 Score  ROC AUC
               Logistic Regression (Baseline)    0.6601     0.1714  0.5337    0.2595   0.6492
                     Random Forest Classifier    0.6584     0.1797  0.5782    0.2741   0.6675
-Histogram-based Gradient Boosting Classifier    0.6491     0.1812  0.6094    0.2793   0.6855
-
-================================================================================
+Histogram-based Gradient Boosting Classifier    0.6570     0.1849  0.6085    0.2836   0.6871

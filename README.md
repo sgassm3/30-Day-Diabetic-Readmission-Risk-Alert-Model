@@ -1,44 +1,96 @@
+# 30-Day Diabetic Readmission Risk Prediction
 
-## Part C1: Requirements
-### Hardware Specifications
-* Tested Environment: AMD Ryzen 5 2600X @ 3.60 GHz, 16 GB DDR4 RAM
-* Estimated Minimum Requirements: Dual-Core x64 CPU @ 2.0 GHz, 8 GB RAM, 2 GB free disk space
+End-to-end clinical machine learning system for predicting **30-day hospital readmission risk** in diabetic encounters, built with a leak-safe `scikit-learn` pipeline, SHAP risk explanations, a validated **FastAPI** inference service, a **Streamlit** clinician dashboard, automated **`pytest`** testing, and **GitHub Actions** CI.
 
-### Software Specifications
-* Operating System: Microsoft Windows 11
-* IDE: JestBrains PyCharm Pro
-* Interpreter: Python 3.11
+> **Disclaimer:** Built for portfolio and educational demonstration using historical encounter data. Not intended for standalone clinical diagnosis or unverified medical decision-making.
 
-### Core Dependencies and Libraries (requirements.txt)
-* `pandas>=2.0.0` — Data ingestion, cleaning, and manipulation
-* `numpy>=1.24.0` — Numerical operations and array transformations
-* `scikit-learn>=1.3.0` — Machine learning algorithms, data scaling, cross-validation, and metrics
-* `joblib>=1.3.0` — Model serialization and artifact saving
-* `matplotlib>=3.7.0` — Confusion matrix rendering and metric plot generation
+---
 
-## Part C2: Instructions
-* Step 1: Ensure that Python 3.11 is set as the interpreter for the virtual environment
-* Step 2: Open IDE terminal and install the needed dependencies and libraries from requirements.txt
-   * pip install -r requirements.txt
-* Step 3: Navigate to src/data_preprocessing.py and run the file
-  * This completes Part B1 by ingesting the raw data, cleaning missing values, dropping unneeded columns, removing encounter identifiers, encoding categorical ICD-9, and outputting the preprocessed CSV file used to train the models
-* Step 4: Navigate to src/model_training.py and run the file
-  * This completes Parts B2-B4 by splitting the preprocessed data into an 80/20 train/test split, builds and trains the three models, calculates evaluation metrics, and outputs artifacts
-* Step 5: Navigate to src/model_optimization.py and run the file (This one took my computer the longest to run ~2 minutes)
-  * This completes Parts B5 and B6 by performing a 5-fold Stratified Cross-Validation on the training set, optimizing using RandomizedSearchCV, and GridSearchCV
-  * Here I also added the Top 10 Most Influential Features and ROC Curve comparison chart 
-* Step 6: Explore the outputs folder to view the generated charts and outputs
-  * 'evaluation_metric.txt' for Part B4 summary
-  * 'optimized_results.txt' for Part B5-B6 summary
-    * Notice the Recall score of 0.6129 indicates that the model caught 61.29% of early readmissions before they left the hospital!
-    
+## Key Features & Engineering Highlights
 
-<strong> **DO NOT DISTRIBUTE OR PUBLICLY POST SOLUTIONS TO THESE LABS. MAKE ALL FORKS OF THIS REPOSITORY WITH SOLUTION CODE PRIVATE. PLEASE REFER TO THE STUDENT CODE OF CONDUCT AND ETHICAL EXPECTATIONS FOR COLLEGE OF INFORMATION TECHNOLOGY STUDENTS FOR SPECIFICS. ** </strong>
+- **Leak-Safe Preprocessing (`src/preprocessing.py`):** Drops identifier, high-missingness, and single-value columns (`encounter_id`, `patient_nbr`, `weight`, `payer_code`, `medical_specialty`, `examide`, `citoglipton`), maps ICD-9 codes into clinical categories, handles missing/invalid values without `inplace=True` (`Pandas4Warning`-safe), and encapsulates numeric imputation/scaling and categorical one-hot encoding inside a `ColumnTransformer`.
+- **Threshold Tuning & SHAP Explainability (`src/optimize.py`):** Supports configurable decision thresholds for balancing readmission recall against alert fatigue and surfaces per-patient SHAP feature attributions (`top_risk_drivers`).
+- **Validated REST API (`api/main.py`):** Exposes `/health` and `/predict` with Pydantic schema validation, returning readmission probability, risk classification, active threshold, and ranked SHAP drivers.
+- **Interactive Clinician Dashboard (`app/dashboard.py`):** Lets users switch patient profiles, tune the alert decision threshold, review care-coordination actions, and inspect SHAP drivers.
+- **Automated Verification & CI (`tests/`, `pyproject.toml`, `.github/workflows/ci.yml`):** Covers unit and API integration tests via `pytest`, root path resolution via `pyproject.toml`, dependency installation from `requirements.txt`, and automated checks in GitHub Actions.
 
-# WESTERN GOVERNORS UNIVERSITY
+---
 
-## D683 – ADVANCED AI AND ML
+## Project Structure
 
-Welcome to Advanced AI and ML!
+```text
+├── api/
+│   └── main.py                 # FastAPI service (/health, /predict) & Pydantic schemas
+├── app/
+│   └── dashboard.py            # Streamlit clinician dashboard & SHAP driver view
+├── docs/
+│   ├── MODEL_CARD.md           # Model card, intended use, evaluation & limitations
+│   └── images/                 # Screenshots for README documentation
+├── models/                     # Saved pipeline & model artifacts
+├── outputs/                    # Generated evaluation & SHAP visualizations
+├── src/
+│   ├── preprocessing.py        # ICD-9 grouping, column filtering & ColumnTransformer
+│   └── optimize.py             # Training, threshold evaluation & SHAP helpers
+├── tests/
+│   ├── test_preprocessing.py   # Preprocessing, ICD-9 & pipeline/SHAP tests
+│   └── test_api.py             # FastAPI endpoint, schema & validation tests
+├── .github/
+│   └── workflows/
+│       └── ci.yml              # GitHub Actions workflow
+├── pyproject.toml              # Pytest & project configuration
+└── requirements.txt            # Project dependencies
+```
 
-For specific task instructions and requirements for this assessment, please refer to the course page.
+---
+
+## Quickstart
+
+### 1. Activate Environment & Install Dependencies
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 2. Run Automated Tests
+```powershell
+pytest -v
+```
+
+### 3. Start the FastAPI Service
+```powershell
+uvicorn api.main:app --reload
+```
+* **Swagger UI:** `http://127.0.0.1:8000/docs`
+* **Health Check:** `http://127.0.0.1:8000/health`
+
+### 4. Launch the Streamlit Dashboard
+```powershell
+streamlit run app/dashboard.py
+```
+* **Dashboard UI:** `http://localhost:8501`
+
+---
+
+## Walkthrough & Visuals
+
+### Automated Test Suite (`pytest`)
+Verifies ICD-9 clinical grouping, identifier/high-missingness column removal, gender filtering, `ColumnTransformer` + SHAP execution, `/health`, `/predict`, and invalid-input rejection.
+
+![Pytest Results](docs/pytest_results.png)
+
+### FastAPI Inference & SHAP Drivers (`/docs`)
+Demonstrates `POST /predict` returning `readmission_probability`, `risk_classification`, `decision_threshold`, and ranked SHAP `top_risk_drivers`.
+
+![FastAPI Predict Endpoint](docs/FastAPI_predict.png)
+
+### Streamlit Clinician Dashboard
+Shows risk status, threshold controls, care-coordination steps, and top contributing SHAP features.
+
+![Streamlit Dashboard High Risk Patient Example](docs/Patient_A_High_Risk.png)
+![Streamlit Dashboard Standard Risk Patient Example](docs/Patient_B_Standard_Risk.png)
+
+---
+
+## Documentation
+* **[Model Card (`docs/MODEL_CARD.md`)](docs/MODEL_CARD.md):** Model architecture, data preprocessing, evaluation metrics, intended use, and clinical/ethical limitations.
