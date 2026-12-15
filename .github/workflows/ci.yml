@@ -2,9 +2,9 @@ name: Clinical AI Quality & CI Pipeline
 
 on:
   push:
-    branches: [ Task1, main, master ]
+    branches: [ main ]
   pull_request:
-    branches: [ Task1, main, master ]
+    branches: [ main ]
 
 jobs:
   verify-and-test:
