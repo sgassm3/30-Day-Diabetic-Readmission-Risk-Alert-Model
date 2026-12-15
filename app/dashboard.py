@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sys
+from typing import Any
 import joblib
 import pandas as pd
 import streamlit as st
@@ -27,7 +28,7 @@ st.set_page_config(page_title='30-Day Readmission Risk Support', layout='wide')
 
 
 @st.cache_resource
-def load_model():
+def load_model() -> tuple[Any, float]:
     pipeline = joblib.load(MODEL_PATH)
     threshold = 0.50
     if METADATA_PATH.exists():

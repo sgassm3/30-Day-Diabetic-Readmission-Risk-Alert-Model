@@ -3,6 +3,7 @@ FastAPI clinical decision-support service for 30-day diabetic hospital readmissi
 """
 import json
 from pathlib import Path
+from typing import Any
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
@@ -22,7 +23,7 @@ app = FastAPI(
 )
 
 
-def load_artifacts():
+def load_artifacts() -> tuple[Any, float]:
     if not MODEL_PATH.exists():
         raise RuntimeError(f'Model artifact not found at {MODEL_PATH}. Run python -m src.optimize first.')
     pipeline = joblib.load(MODEL_PATH)
@@ -34,7 +35,7 @@ def load_artifacts():
     return pipeline, threshold
 
 @app.get('/')
-def root():
+def root() -> dict[str, str]:
     return {
         'service': '30-Day Diabetic Readmission Risk API',
         'version': '1.0.0',
@@ -43,12 +44,12 @@ def root():
         'predict': '/predict',
     }
 @app.get('/health')
-def health_check():
+def health_check() -> dict[str, str | bool]:
     return {'status': 'healthy', 'model_loaded': MODEL_PATH.exists()}
 
 
 @app.post('/predict', response_model=PredictionResponse)
-def predict_readmission(patient: PatientDischargeRequest):
+def predict_readmission(patient: PatientDischargeRequest) -> PredictionResponse:
     try:
         pipeline, threshold = load_artifacts()
     except RuntimeError as exc:

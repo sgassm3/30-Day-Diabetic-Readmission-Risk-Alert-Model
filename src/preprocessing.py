@@ -5,6 +5,8 @@ Data preprocessing and feature pipeline for 30-day hospital readmission risk.
 - Builds a reusable scikit-learn ColumnTransformer for scaling and encoding
 """
 from pathlib import Path
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -24,7 +26,7 @@ DROP_COLS = [
 ]
 
 
-def map_icd9_to_category(code):
+def map_icd9_to_category(code: Any) -> str:
     # Combines individual doctor diagnosis codes into broad clinical groups
     if pd.isna(code) or str(code).strip() == '?':
         return 'Missing'
@@ -57,7 +59,7 @@ def map_icd9_to_category(code):
     return 'Other'
 
 
-def clean_raw_dataframe(df):
+def clean_raw_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     """Performs stateless row and column cleanup before train/test splitting."""
     df = df.copy()
     df = df.replace('?', np.nan)
@@ -86,7 +88,7 @@ def clean_raw_dataframe(df):
     return df
 
 
-def build_feature_pipeline(x_train):
+def build_feature_pipeline(x_train: pd.DataFrame) -> ColumnTransformer:
     """Creates an unfitted ColumnTransformer based on training column types."""
     numerical_cols = x_train.select_dtypes(include=['int64', 'float64']).columns.tolist()
     categorical_cols = x_train.select_dtypes(exclude=['int64', 'float64']).columns.tolist()
@@ -109,7 +111,7 @@ def build_feature_pipeline(x_train):
     return preprocessor
 
 
-def prepare_and_save_cleaned_data(raw_data_path, cleaned_output_path):
+def prepare_and_save_cleaned_data(raw_data_path: Path, cleaned_output_path: Path) -> None:
     print(f"Loading raw dataset from {raw_data_path}")
     raw_df = pd.read_csv(raw_data_path)
     print(f"Initial shape: {raw_df.shape[0]} rows, {raw_df.shape[1]} columns")
@@ -131,5 +133,3 @@ if __name__ == '__main__':
     raw_path = project_root / 'data' / 'raw' / 'diabetic_data.csv'
     cleaned_path = project_root / 'data' / 'processed' / 'cleaned_diabetic_data.csv'
     prepare_and_save_cleaned_data(raw_path, cleaned_path)
-
-

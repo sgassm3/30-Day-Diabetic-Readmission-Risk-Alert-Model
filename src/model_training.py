@@ -20,7 +20,7 @@ from sklearn.metrics import precision_score, accuracy_score, recall_score, roc_a
 from sklearn.model_selection import train_test_split
 
 
-def run_model_training_and_evaluation(data_path, models_dir, outputs_dir):
+def run_model_training_and_evaluation(data_path: Path, models_dir: Path, outputs_dir: Path) -> None:
     # Load preprocessed data created in Part B1
     df = pd.read_csv(data_path)
     print(f"Loaded {df.shape[0]} rows and {df.shape[1]} columns")
@@ -149,4 +149,3 @@ if __name__ == "__main__":
     outputs_folder = project_root / 'outputs'
 
     run_model_training_and_evaluation(processed_data_path, models_folder, outputs_folder)
-

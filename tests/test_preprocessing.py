@@ -13,7 +13,7 @@ from src.optimize import explain_patient_prediction
 from src.preprocessing import build_feature_pipeline, clean_raw_dataframe, map_icd9_to_category
 
 
-def _make_sample_raw_df():
+def _make_sample_raw_df() -> pd.DataFrame:
     """Creates a tiny synthetic batch of diabetic patient records matching the UCI schema."""
     return pd.DataFrame([
         {
@@ -143,11 +143,11 @@ def _make_sample_raw_df():
         ('invalid_code', 'Other'),
     ],
 )
-def test_map_icd9_to_category(code, expected):
+def test_map_icd9_to_category(code: object, expected: str) -> None:
     assert map_icd9_to_category(code) == expected
 
 
-def test_clean_raw_dataframe_strips_hipaa_ids_and_formats_target():
+def test_clean_raw_dataframe_strips_hipaa_ids_and_formats_target() -> None:
     raw_df = _make_sample_raw_df()
     cleaned = clean_raw_dataframe(raw_df)
 
@@ -162,14 +162,14 @@ def test_clean_raw_dataframe_strips_hipaa_ids_and_formats_target():
     assert cleaned['readmitted_binary'].tolist() == [1, 0]
 
 
-def test_clean_raw_dataframe_drops_invalid_gender():
+def test_clean_raw_dataframe_drops_invalid_gender() -> None:
     raw_df = _make_sample_raw_df()
     raw_df.loc[0, 'gender'] = 'Unknown/Invalid'
     cleaned = clean_raw_dataframe(raw_df)
     assert len(cleaned) == 1
 
 
-def test_pipeline_fit_predict_and_shap_explanation():
+def test_pipeline_fit_predict_and_shap_explanation() -> None:
     # Replicate rows to give HistGradientBoosting enough samples to fit cleanly
     raw_df = pd.concat([_make_sample_raw_df()] * 15, ignore_index=True)
     cleaned = clean_raw_dataframe(raw_df)

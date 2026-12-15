@@ -8,13 +8,13 @@ from api.main import app
 client = TestClient(app)
 
 
-def test_health_endpoint():
+def test_health_endpoint() -> None:
     response = client.get('/health')
     assert response.status_code == 200
     assert response.json()['status'] == 'healthy'
 
 
-def test_predict_high_risk_patient_and_strip_phi():
+def test_predict_high_risk_patient_and_strip_phi() -> None:
     payload = {
         'encounter_id': 999999,   # Should be safely ignored/stripped
         'patient_nbr': 888888,    # Should be safely ignored/stripped
@@ -49,7 +49,7 @@ def test_predict_high_risk_patient_and_strip_phi():
     assert len(body['top_risk_drivers']) == 5
 
 
-def test_predict_rejects_impossible_clinical_values():
+def test_predict_rejects_impossible_clinical_values() -> None:
     bad_payload = {
         'gender': 'Female',
         'age': '[50-60)',

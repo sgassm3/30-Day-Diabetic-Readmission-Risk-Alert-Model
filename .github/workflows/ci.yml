@@ -29,7 +29,7 @@ jobs:
       - name: Lint code for style and syntax errors
         run: |
           flake8 src tests --count --select=E9,F63,F7,F82 --show-source --statistics
-          flake8 src tests --count --exit-zero --max-complexity=12 --max-line-length=120 --statistics
+          flake8 src tests --count --exit-zero --max-complexity=15 --max-line-length=120 --statistics
 
       - name: Run automated pytest verification suite
         run: |

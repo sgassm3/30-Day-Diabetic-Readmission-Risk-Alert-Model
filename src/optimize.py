@@ -9,6 +9,7 @@ Model Optimization, Clinical Threshold Analysis, and SHAP Explainability
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+from typing import Any
 
 import joblib
 import matplotlib.pyplot as plt
@@ -31,13 +32,15 @@ from sklearn.pipeline import Pipeline
 from src.preprocessing import build_feature_pipeline, clean_raw_dataframe
 
 
-def get_clean_feature_names(preprocessor):
+def get_clean_feature_names(preprocessor: Any) -> list[str]:
     """Strips ColumnTransformer prefixes (num__, cat__) for readable clinical charts."""
     raw_names = preprocessor.get_feature_names_out()
     return [name.split('__', 1)[-1] for name in raw_names]
 
 
-def explain_patient_prediction(pipeline, patient_df, top_n=5):
+def explain_patient_prediction(
+    pipeline: Pipeline, patient_df: pd.DataFrame, top_n: int = 5
+) -> list[dict[str, str | float]]:
     """
     Returns a plain-English list of the top SHAP drivers for a single patient row.
     Designed to be called directly by the FastAPI endpoint or Streamlit dashboard.
@@ -77,7 +80,9 @@ def explain_patient_prediction(pipeline, patient_df, top_n=5):
     return top_drivers
 
 
-def plot_threshold_tradeoff(y_test, y_proba, outputs_dir):
+def plot_threshold_tradeoff(
+    y_test: pd.Series, y_proba: np.ndarray, outputs_dir: Path
+) -> list[dict[str, float]]:
     """Plots Precision-Recall curve and saves threshold trade-off metrics."""
     precisions, recalls, thresholds = precision_recall_curve(y_test, y_proba)
     pr_auc = average_precision_score(y_test, y_proba)
@@ -116,7 +121,9 @@ def plot_threshold_tradeoff(y_test, y_proba, outputs_dir):
     return threshold_rows
 
 
-def generate_global_shap_summary(best_pipeline, x_test, outputs_dir):
+def generate_global_shap_summary(
+    best_pipeline: Pipeline, x_test: pd.DataFrame, outputs_dir: Path
+) -> pd.Series:
     """Computes SHAP values on a test sample and saves a summary plot + top 10 list."""
     print("\n--- Computing SHAP Global Feature Attributions ---")
     preprocessor = best_pipeline.named_steps['preprocessor']
@@ -153,7 +160,7 @@ def generate_global_shap_summary(best_pipeline, x_test, outputs_dir):
     return top_10_shap
 
 
-def run_optimization(raw_data_path, models_dir, outputs_dir):
+def run_optimization(raw_data_path: Path, models_dir: Path, outputs_dir: Path) -> None:
     # 1. Load and clean raw data (stateless cleanup only)
     raw_df = pd.read_csv(raw_data_path)
     df = clean_raw_dataframe(raw_df)
